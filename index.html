@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Heart Disease Data — Interactive Summary</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Heart Disease Dataset — Interactive Summary</h1>
+    <p>Visual summaries and a simple risk estimator built from the included heart.csv dataset.</p>
+  </header>
+
+  <main>
+    <section id="dataset-overview">
+      <h2>Dataset overview</h2>
+      <div class="stats">
+        <div>Records: <span id="count">—</span></div>
+        <div>Average age: <span id="avg-age">—</span></div>
+        <div>Positive cases (target=1): <span id="positive">—</span></div>
+      </div>
+    </section>
+
+    <section id="charts">
+      <h2>Charts</h2>
+      <div class="chart-row">
+        <div class="chart-card">
+          <h3>Target distribution</h3>
+          <canvas id="targetChart" width="400" height="300"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Age distribution</h3>
+          <canvas id="ageChart" width="400" height="300"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator">
+      <h2>Simple Risk Estimator (heuristic)</h2>
+      <form id="riskForm">
+        <label>Age: <input type="number" id="age" min="0" max="120" value="55"></label>
+        <label>Resting BP (trestbps): <input type="number" id="trestbps" value="130"></label>
+        <label>Cholesterol (chol): <input type="number" id="chol" value="240"></label>
+        <label>Max heart rate achieved (thalach): <input type="number" id="thalach" value="150"></label>
+        <label>Exercise induced angina (exang):
+          <select id="exang"><option value="0">No</option><option value="1">Yes</option></select>
+        </label>
+        <button type="submit">Estimate risk</button>
+      </form>
+      <div id="riskResult" class="result">Fill the form and press "Estimate risk".</div>
+    </section>
+
+    <section id="notes">
+      <h2>Notes</h2>
+      <p>This site is a lightweight, client-side explorer of the included dataset. The estimator is a simple heuristic for demonstration only — not medical advice.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Generated from repository content. See README.md for full project details.</p>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>
